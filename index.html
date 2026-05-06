@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Analyze and visualize gene sequences with real-time interactions and data manipulation.">
+    <title>Gene Sequence Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Gene Sequence Analyzer</h1>
+    </header>
+
+    <main>
+        <section id="input-section" class="side-panel" aria-labelledby="input-header">
+            <h2 id="input-header">Input</h2>
+            <textarea id="gene-input" placeholder="Enter gene sequence here..." rows="10" aria-label="Gene sequence input"></textarea>
+            <button id="analyze-button" class="btn" aria-label="Analyze sequence">Analyze Sequence</button>
+            <button id="reset-button" class="btn" aria-label="Reset input">Reset</button>
+        </section>
+
+        <section id="visualization-section">
+            <h2>Visualization</h2>
+            <canvas id="visualization-canvas" aria-label="Nucleotide frequency chart"></canvas>
+        </section>
+
+        <section id="results-section" class="side-panel" aria-labelledby="results-header">
+            <h2 id="results-header">Analysis Results</h2>
+            <div id="results-container">
+                <p><strong>GC Content:</strong> <span id="gc-content">-</span></p>
+                <p><strong>Detected Mutations:</strong></p>
+                <ul id="mutations-list">
+                    <li>No data yet.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Gene Sequence Analyzer</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.5.1/dist/chart.min.js"></script>
+    <script src="utils.js"></script>
+    <script src="data.js"></script>
+    <script src="visualization.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            initializeApp();
+            // Initialize visualization after DOM is ready
+            const canvas = document.getElementById('visualization-canvas');
+            if (canvas) {
+                createChart(canvas, ''); // Create an empty chart on load
+            }
+        });
+    </script>
+</body>
+</html>
